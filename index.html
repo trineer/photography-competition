@@ -1,0 +1,1732 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>الخط الرئيسي | مسابقة التصوير</title>
+
+    <!-- Google Font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+    <!-- CSS Embedded -->
+    <style>
+        /*=================================================
+        GOOGLE FONT
+        =================================================*/
+        @import url('https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700;800&display=swap');
+
+        /*=================================================
+        RESET
+        =================================================*/
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+            scroll-behavior:smooth;
+        }
+
+        :root{
+            --primary:#071726;
+            --secondary:#0d2338;
+            --third:#14314f;
+            --gold:#d4af37; /* تم تصحيح اللون الذهبي ليظهر بشكل صحيح بدلاً من الشفاف */
+            --white:#ffffff;
+            --gray:#d5d5d5;
+            --shadow:0 15px 35px rgba(0,0,0,.35);
+        }
+
+        body{
+            font-family:'Cairo',sans-serif;
+            background:var(--primary);
+            color:var(--white);
+            overflow-x:hidden;
+        }
+
+        img{
+            width:100%;
+            display:block;
+        }
+
+        a{
+            text-decoration:none;
+            color:inherit;
+        }
+
+        ul{
+            list-style:none;
+        }
+
+        .container{
+            width:90%;
+            max-width:1400px;
+            margin:auto;
+        }
+
+        section{
+            padding:110px 0;
+        }
+
+        /*=================================================
+        SCROLLBAR
+        =================================================*/
+        ::-webkit-scrollbar{
+            width:10px;
+        }
+
+        ::-webkit-scrollbar-track{
+            background:#08131f;
+        }
+
+        ::-webkit-scrollbar-thumb{
+            background:var(--gold);
+            border-radius:20px;
+        }
+
+        /*=================================================
+        HEADER
+        =================================================*/
+        header{
+            position:fixed;
+            top:0;
+            left:0;
+            width:100%;
+            z-index:999;
+            transition:.4s;
+        }
+
+        header.active{
+            background:#071726;
+            box-shadow:0 10px 30px rgba(0,0,0,.35);
+        }
+
+        .nav{
+            display:flex;
+            justify-content:space-between;
+            align-items:center;
+            height:90px;
+        }
+
+        .logo{
+            font-size:28px;
+            font-weight:800;
+            color:var(--gold);
+            display:flex;
+            align-items:center;
+            gap:10px;
+        }
+
+        nav ul{
+            display:flex;
+            gap:35px;
+        }
+
+        nav ul li a{
+            font-size:17px;
+            font-weight:600;
+            transition:.35s;
+            position:relative;
+        }
+
+        nav ul li a:hover{
+            color:var(--gold);
+        }
+
+        nav ul li a::after{
+            content:"";
+            position:absolute;
+            bottom:-8px;
+            right:0;
+            width:0;
+            height:2px;
+            background:var(--gold);
+            transition:.4s;
+        }
+
+        nav ul li a:hover::after{
+            width:100%;
+        }
+
+        .menu{
+            display:none;
+            font-size:28px;
+            cursor:pointer;
+        }
+
+        /*=================================================
+        HERO
+        =================================================*/.hero{
+    height:100vh;
+    background: url('images/hero.jpg');
+    background-size:cover;
+    background-position:center;
+}
+
+        .overlay{
+            position:absolute;
+            width:100%;
+            height:100%;
+            background:transparent;
+        }
+
+        .hero-content{
+            position:relative;
+            z-index:5;
+            max-width:760px;
+        }
+
+        .subtitle{
+            display:inline-block;
+            padding:10px 20px;
+            background:rgba(255,255,255,.08);
+            border:1px solid rgba(255,255,255,.1);
+            border-radius:50px;
+            font-size:14px;
+            letter-spacing:2px;
+            margin-bottom:25px;
+        }
+
+        .hero h1{
+            font-size:68px;
+            line-height:1.3;
+            margin-bottom:25px;
+        }
+
+        .hero p{
+            font-size:20px;
+            line-height:2;
+            color:#ddd;
+            margin-bottom:40px;
+        }
+
+        .hero-buttons{
+            display:flex;
+            gap:20px;
+        }
+
+        .btn{
+            background:var(--gold);
+            padding:18px 40px;
+            border-radius:50px;
+            font-weight:700;
+            color:#071726;
+            transition:.35s;
+        }
+
+        .btn:hover{
+            transform:translateY(-8px);
+            box-shadow:0 20px 35px rgba(212,175,55,.35);
+        }
+
+        .btn-outline{
+            border:2px solid white;
+            padding:18px 40px;
+            border-radius:50px;
+            transition:.35s;
+        }
+
+        .btn-outline:hover{
+            background:white;
+            color:#071726;
+        }
+
+        /*=================================================
+        SECTION TITLE
+        =================================================*/
+        .section-title{
+            text-align:center;
+            margin-bottom:70px;
+        }
+
+        .section-title span{
+            display:inline-block;
+            color:var(--gold);
+            font-size:15px;
+            letter-spacing:3px;
+            font-weight:700;
+            margin-bottom:18px;
+            text-transform:uppercase;
+        }
+
+        .section-title h2{
+            font-size:48px;
+            margin-bottom:20px;
+            font-weight:800;
+        }
+
+        .section-title p{
+            max-width:760px;
+            margin:auto;
+            line-height:2;
+            color:var(--gray);
+            font-size:18px;
+        }
+
+        /*=================================================
+        ABOUT
+        =================================================*/
+        .about{
+            background:var(--secondary);
+        }
+
+        .about-grid{
+            display:grid;
+            grid-template-columns:repeat(auto-fit,minmax(320px,1fr));
+            gap:35px;
+            margin-top:60px;
+        }
+
+        .about-card{
+            background:rgba(255,255,255,.05);
+            padding:45px;
+            border-radius:25px;
+            backdrop-filter:blur(15px);
+            border:1px solid rgba(255,255,255,.08);
+            transition:.4s;
+            box-shadow:var(--shadow);
+        }
+
+        .about-card:hover{
+            transform:translateY(-12px);
+            border-color:var(--gold);
+        }
+
+        .about-card .icon{
+            width:75px;
+            height:75px;
+            background:rgba(212,175,55,.15);
+            border-radius:50%;
+            display:flex;
+            justify-content:center;
+            align-items:center;
+            margin-bottom:25px;
+        }
+
+        .about-card i{
+            font-size:30px;
+            color:var(--gold);
+        }
+
+        .about-card h3{
+            font-size:28px;
+            margin-bottom:20px;
+        }
+
+        .about-card p{
+            line-height:2;
+            color:#d8d8d8;
+        }
+
+        /*=================================================
+        COMPETITION
+        =================================================*/
+        .competition{
+            background:var(--primary);
+        }
+
+        .competition-grid{
+            display:grid;
+            grid-template-columns:repeat(auto-fit,minmax(450px,1fr));
+            gap:70px;
+            align-items:center;
+        }
+
+        .competition-image{
+            overflow:hidden;
+            border-radius:30px;
+            box-shadow:var(--shadow);
+        }
+
+        .competition-image img{
+            transition:.6s;
+        }
+
+        .competition-image:hover img{
+            transform:scale(1.08);
+        }
+
+        .competition-content span{
+            color:var(--gold);
+            letter-spacing:2px;
+            font-size:15px;
+        }
+
+        .competition-content h2{
+            font-size:50px;
+            margin:20px 0;
+        }
+
+        .competition-content p{
+            line-height:2.1;
+            font-size:18px;
+            color:#d8d8d8;
+            margin-bottom:25px;
+        }
+
+        .competition-info{
+            display:flex;
+            gap:25px;
+            margin:40px 0;
+            flex-wrap:wrap;
+        }
+
+        .competition-info div{
+            background:rgba(255,255,255,.05);
+            padding:30px;
+            border-radius:18px;
+            text-align:center;
+            flex:1;
+            min-width:140px;
+        }
+
+        .competition-info h3{
+            color:var(--gold);
+            font-size:36px;
+            margin-bottom:10px;
+        }
+
+        /*=================================================
+        CATEGORIES
+        =================================================*/
+        .categories{
+            background:var(--secondary);
+        }
+
+        .categories-grid{
+            display:grid;
+            grid-template-columns:repeat(auto-fit,minmax(340px,1fr));
+            gap:40px;
+            margin-top:60px;
+        }
+
+        .category-card{
+            background:#102944;
+            padding:45px;
+            border-radius:28px;
+            transition:.4s;
+            position:relative;
+            overflow:hidden;
+            box-shadow:var(--shadow);
+        }
+
+        .category-card::before{
+            content:"";
+            position:absolute;
+            width:220px;
+            height:220px;
+            border-radius:50%;
+            background:rgba(212,175,55,.08);
+            top:-120px;
+            left:-100px;
+        }
+
+        .category-card:hover{
+            transform:translateY(-15px);
+        }
+
+        .category-icon{
+            width:90px;
+            height:90px;
+            background:rgba(255,255,255,.06);
+            display:flex;
+            justify-content:center;
+            align-items:center;
+            border-radius:50%;
+            margin-bottom:30px;
+        }
+
+        .category-icon i{
+            font-size:42px;
+            color:var(--gold);
+        }
+
+        .category-card h3{
+            font-size:30px;
+            margin-bottom:20px;
+        }
+
+        .category-card p{
+            line-height:2;
+            color:#ddd;
+            margin-bottom:30px;
+        }
+
+        .category-card a{
+            display:inline-flex;
+            align-items:center;
+            gap:12px;
+            color:var(--gold);
+            font-weight:700;
+            transition:.3s;
+        }
+
+        .category-card:hover a{
+            transform:translateX(-8px);
+        }
+
+        /*=================================================
+        PHOTO FIELDS
+        =================================================*/
+        .photo-fields{
+            background:var(--primary);
+        }
+
+        .fields-grid{
+            display:grid;
+            grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+            gap:25px;
+            margin-top:60px;
+        }
+
+        .field-box{min-height:220px;display:flex;flex-direction:column;
+            background:#102944;
+            padding:30px 20px;
+            border-radius:20px;
+            text-align:center;
+            transition:.35s;
+            border:1px solid rgba(255,255,255,.05);
+        }
+
+        .field-box:hover{
+            transform:translateY(-10px);
+            background:#173959;
+            border-color:var(--gold);
+        }
+
+        .field-box i{
+            font-size:34px;
+            color:var(--gold);
+            margin-bottom:18px;
+        }
+
+        .field-box span{
+            display:block;
+            font-size:17px;
+            font-weight:600;
+            line-height:1.7;
+        }
+
+        /*=================================================
+        STATISTICS
+        =================================================*/
+        .statistics{
+            background:linear-gradient(135deg,#071726,#0d2338);
+        }
+
+        .statistics-grid{
+            display:grid;
+            grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+            gap:30px;
+        }
+
+        .stat-card{
+            background:rgba(255,255,255,.05);
+            padding:45px;
+            text-align:center;
+            border-radius:25px;
+            transition:.4s;
+            backdrop-filter:blur(10px);
+        }
+
+        .stat-card:hover{
+            transform:translateY(-10px);
+        }
+
+        .stat-card i{
+            font-size:45px;
+            color:var(--gold);
+            margin-bottom:20px;
+        }
+
+        .stat-card h2{
+            font-size:48px;
+            margin-bottom:15px;
+            color:var(--gold);
+        }
+
+        .stat-card p{
+            font-size:18px;
+            color:#ddd;
+        }
+
+        /*=================================================
+        GALLERY
+        =================================================*/
+        .gallery{
+            background:var(--secondary);
+        }
+
+        .gallery-grid{
+            display:grid;
+            grid-template-columns:repeat(auto-fit,minmax(320px,1fr));
+            gap:30px;
+            margin-top:60px;
+        }
+
+        .gallery-card{
+            overflow:hidden;
+            border-radius:20px;
+            position:relative;
+            cursor:pointer;
+            box-shadow:var(--shadow);
+        }
+
+        .gallery-card img{
+            height:320px;
+            object-fit:cover;
+            transition:.5s;
+        }
+
+        .gallery-card h3{
+            display:none;
+        }
+
+        .gallery-card:hover img{
+            transform:scale(1.12);
+        }
+
+        .gallery-card::after{
+            content:"";
+            position:absolute;
+            inset:0;
+            background:rgba(0,0,0,.35);
+            opacity:0;
+            transition:.4s;
+        }
+
+        .gallery-card:hover::after{
+            opacity:1;
+        }
+
+        /*=================================================
+        PARTNERS
+        =================================================*/
+        .partners{
+            background:var(--secondary);
+        }
+
+        .partners-grid{
+            display:grid;
+            grid-template-columns:repeat(auto-fit,minmax(180px,1fr));
+            gap:25px;
+            margin-top:60px;
+            align-items:center;
+        }
+
+        .partner-card{
+            background:white;
+            padding:35px;
+            border-radius:20px;
+            display:flex;
+            justify-content:center;
+            align-items:center;
+            transition:.35s;
+        }
+
+        .partner-card:hover{
+            transform:translateY(-10px);
+        }
+
+        .partner-card img{
+            max-width:130px;
+        }
+
+        /*=================================================
+        ANNUAL BOOK
+        =================================================*/
+        .annual-book{
+            background:linear-gradient(135deg,#071726,#102944);
+        }
+
+        .annual-grid{
+            display:grid;
+            grid-template-columns:repeat(auto-fit,minmax(420px,1fr));
+            gap:60px;
+            align-items:center;
+        }
+
+        .annual-image img{
+            border-radius:30px;
+            box-shadow:var(--shadow);
+        }
+
+        .annual-content span{
+            color:var(--gold);
+            letter-spacing:2px;
+        }
+
+        .annual-content h2{
+            font-size:48px;
+            margin:20px 0;
+        }
+
+        .annual-content p{
+            line-height:2.2;
+            font-size:18px;
+            color:#ddd;
+            margin-bottom:25px;
+        }
+
+        /*=================================================
+        CONTACT
+        =================================================*/
+        .contact{
+            background:var(--primary);
+        }
+
+        .contact-grid{
+            display:grid;
+            grid-template-columns:repeat(auto-fit,minmax(420px,1fr));
+            gap:60px;
+            margin-top:60px;
+            align-items:start;
+        }
+
+        .contact-info{
+            display:flex;
+            flex-direction:column;
+            gap:25px;
+        }
+
+        .info-box{
+            display:flex;
+            align-items:center;
+            gap:20px;
+            padding:25px;
+            background:#102944;
+            border-radius:18px;
+            transition:.35s;
+        }
+
+        .info-box:hover{
+            transform:translateX(-8px);
+            border-right:4px solid var(--gold);
+        }
+
+        .info-box i{
+            width:70px;
+            height:70px;
+            display:flex;
+            align-items:center;
+            justify-content:center;
+            border-radius:50%;
+            background:rgba(212,175,55,.12);
+            color:var(--gold);
+            font-size:28px;
+        }
+
+        .info-box h4{
+            font-size:22px;
+            margin-bottom:8px;
+        }
+
+        .info-box p{
+            color:#ddd;
+            line-height:1.8;
+        }
+
+        .contact-form{
+            display:flex;
+            flex-direction:column;
+            gap:20px;
+        }
+
+        .contact-form input,
+        .contact-form textarea{
+            width:100%;
+            padding:18px 22px;
+            background:#102944;
+            border:1px solid rgba(255,255,255,.08);
+            border-radius:15px;
+            color:#fff;
+            font-family:'Cairo',sans-serif;
+            font-size:16px;
+            outline:none;
+            transition:.35s;
+        }
+
+        .contact-form input:focus,
+        .contact-form textarea:focus{
+            border-color:var(--gold);
+        }
+
+        .contact-form textarea{
+            resize:none;
+            min-height:180px;
+        }
+
+        .contact-form button{
+            border:none;
+            cursor:pointer;
+        }
+
+        /*=================================================
+        FOOTER
+        =================================================*/
+        footer{
+            background:#040d16;
+            padding-top:80px;
+        }
+
+        .footer-grid{
+            display:grid;
+            grid-template-columns:2fr 1fr 1fr;
+            gap:50px;
+            padding-bottom:60px;
+        }
+
+        .footer-grid h3{
+            color:var(--gold);
+            font-size:24px;
+            margin-bottom:25px;
+        }
+
+        .footer-grid p{
+            line-height:2;
+            color:#bbb;
+        }
+
+        .footer-grid ul{
+            display:flex;
+            flex-direction:column;
+            gap:16px;
+        }
+
+        .footer-grid ul a{
+            color:#ccc;
+            transition:.3s;
+        }
+
+        .footer-grid ul a:hover{
+            color:var(--gold);
+            padding-right:10px;
+        }
+
+        .social-links{
+            display:flex;
+            gap:15px;
+        }
+
+        .social-links a{
+            width:48px;
+            height:48px;
+            border-radius:50%;
+            display:flex;
+            justify-content:center;
+            align-items:center;
+            background:#102944;
+            font-size:18px;
+            transition:.35s;
+        }
+
+        .social-links a:hover{
+            background:var(--gold);
+            color:#071726;
+            transform:translateY(-6px);
+        }
+
+        .copyright{
+            border-top:1px solid rgba(255,255,255,.08);
+            text-align:center;
+            padding:25px 0;
+            color:#aaa;
+        }
+
+        /*=================================================
+        RESPONSIVE
+        =================================================*/
+        @media(max-width:1100px){
+            nav{
+                display:none;
+            }
+            .menu{
+                display:block;
+            }
+            nav.show{
+                display:block;
+                position:absolute;
+                top:90px;
+                inset-inline:3%;
+                padding:20px;
+                background:var(--secondary);
+                border:1px solid rgba(212,175,55,.3);
+                border-radius:16px;
+                box-shadow:var(--shadow);
+            }
+            nav.show ul{
+                flex-direction:column;
+                gap:16px;
+            }
+        }
+
+        @media(max-width:991px){
+            .hero h1{
+                font-size:48px;
+            }
+            .section-title h2{
+                font-size:36px;
+            }
+            .competition-grid,
+            .annual-grid,
+            .contact-grid{
+                grid-template-columns:1fr;
+            }
+            .footer-grid{
+                grid-template-columns:1fr;
+                text-align:center;
+            }
+            .social-links{
+                justify-content:center;
+            }
+        }
+
+        @media(max-width:768px){
+            .hero{
+                height:auto;
+                padding:180px 0 120px;
+            }
+            .hero h1{
+                font-size:38px;
+            }
+            .hero p{
+                font-size:17px;
+            }
+            .hero-buttons{
+                flex-direction:column;
+            }
+            .btn,
+            .btn-outline{
+                width:100%;
+                text-align:center;
+            }
+            .statistics-grid,
+            .categories-grid,
+            .about-grid,
+            .fields-grid,
+            .gallery-grid,
+            .partners-grid{
+                grid-template-columns:1fr;
+            }
+            .section-title h2{
+                font-size:32px;
+            }
+            .container{
+                width:94%;
+            }
+        }
+
+        /*=================================================
+        ANIMATIONS
+        =================================================*/
+        @keyframes fadeUp{
+            0%{ opacity:0; transform:translateY(50px); }
+            100%{ opacity:1; transform:translateY(0); }
+        }
+        @keyframes zoom{
+            0%{ opacity:0; transform:scale(.8); }
+            100%{ opacity:1; transform:scale(1); }
+        }
+
+        .hero-content{ animation:fadeUp 1.2s ease; }
+        .about-card{ animation:fadeUp 1s ease; }
+        .category-card{ animation:zoom .8s ease; }
+        .gallery-card{ animation:zoom .8s ease; }
+        .partner-card{ animation:fadeUp .8s ease; }
+        .stat-card{ animation:fadeUp .8s ease; }
+
+        /*=================================================
+        HOVER EFFECTS
+        =================================================*/
+        .about-card, .category-card, .partner-card, .gallery-card, .field-box, .stat-card{
+            transition:all .35s ease;
+        }
+        .about-card:hover, .category-card:hover, .partner-card:hover, .gallery-card:hover, .field-box:hover, .stat-card:hover{
+            box-shadow: 0 15px 40px rgba(0,0,0,.45), 0 0 20px rgba(212,175,55,.15);
+        }
+
+        ::selection{
+            background:var(--gold);
+            color:#071726;
+        }
+
+        img{ transition:.5s; }
+
+        .btn, .btn-outline{
+            position:relative;
+            overflow:hidden;
+        }
+        .btn::before, .btn-outline::before{
+            content:"";
+            position:absolute;
+            width:0;
+            height:100%;
+            left:0;
+            top:0;
+            background:rgba(255,255,255,.15);
+            transition:.45s;
+        }
+        .btn:hover::before, .btn-outline:hover::before{
+            width:100%;
+        }
+
+        /*=================================================
+        LOADER & TOP
+        =================================================*/
+        .loader{
+            position:fixed;
+            top:0;
+            left:0;
+            width:100%;
+            height:100%;
+            background:#071726;
+            display:flex;
+            justify-content:center;
+            align-items:center;
+            flex-direction:column;
+            z-index:99999;
+        }
+        .loader .circle{
+            width:80px;
+            height:80px;
+            border:5px solid rgba(255,255,255,.15);
+            border-top:5px solid var(--gold);
+            border-radius:50%;
+            animation:spin 1s linear infinite;
+            margin-bottom:20px;
+        }
+        .loader h2{
+            font-size:24px;
+            color:var(--gold);
+            letter-spacing:3px;
+        }
+        @keyframes spin{
+            0%{ transform:rotate(0); }
+            100%{ transform:rotate(360deg); }
+        }
+
+        .top{
+            position:fixed;
+            left:35px;
+            bottom:35px;
+            width:55px;
+            height:55px;
+            background:var(--gold);
+            color:#071726;
+            display:flex;
+            justify-content:center;
+            align-items:center;
+            border-radius:50%;
+            font-size:22px;
+            cursor:pointer;
+            opacity:0;
+            visibility:hidden;
+            transition:.35s;
+            z-index:999;
+            box-shadow:0 10px 25px rgba(0,0,0,.3);
+        }
+        .top.active{
+            opacity:1;
+            visibility:visible;
+        }
+        .top:hover{
+            transform:translateY(-8px);
+        }
+
+        .about-card::before, .category-card::before, .partner-card::before, .gallery-card::before{
+            content:"";
+            position:absolute;
+            top:0;
+            left:-100%;
+            width:100%;
+            height:100%;
+            background:linear-gradient(90deg, transparent, rgba(255,255,255,.12), transparent);
+            transition:.8s;
+        }
+        .about-card:hover::before, .category-card:hover::before, .partner-card:hover::before, .gallery-card:hover::before{
+            left:100%;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!--================ LOADER ================-->
+    <div class="loader">
+        <div class="circle"></div>
+        <h2>الخط الرئيسي</h2>
+    </div>
+
+    <!--================ BACK TO TOP ================-->
+    <div class="top"><i class="fa-solid fa-arrow-up"></i></div>
+
+    <!--================ HEADER ================-->
+    <header>
+        <div class="container nav">
+            <a href="#" class="logo">الخط الرئيسي</a>
+            <nav>
+                <ul>
+                    <li><a href="#home">الرئيسية</a></li>
+                    <li><a href="#about">من نحن</a></li>
+                    <li><a href="#competition">المسابقة</a></li>
+                    <li><a href="#categories">الأقسام</a></li>
+                    <li><a href="#gallery">المعرض</a></li>
+                    <li><a href="#contact">تواصل</a></li>
+                </ul>
+            </nav>
+            <div class="menu">
+                <i class="fa-solid fa-bars"></i>
+            </div>
+        </div>
+    </header>
+
+    <!--================ HERO ================-->
+    <section class="hero" id="home">
+        
+        <div class="container hero-content">
+            <span class="subtitle">MAIN LINE</span>
+            <h1>مسابقة التصوير الفوتوغرافي</h1>
+            <p>منصة وطنية تحتفي بالإبداع البصري وتوثق جمال المملكة بعدسات المبدعين، انسجامًا مع مستهدفات رؤية المملكة 2030.</p>
+            <div class="hero-buttons">
+                <a href="#competition" class="btn">اعرف المزيد</a>
+                <a href="login.html" class="btn-outline">شارك الآن</a>
+            </div>
+        </div>
+    </section>
+
+    <!--========== ABOUT ==========-->
+    <section class="about" id="about">
+        <div class="container">
+            <div class="section-title">
+                <span>ABOUT US</span>
+                <h2>من نحن</h2>
+                <p>شركة سعودية متخصصة في الفنون والصناعات الإبداعية، تؤمن بأن الفن لغة حضارية وجسر يربط بين الهوية الوطنية والابتكار.</p>
+            </div>
+            <div class="about-grid">
+                <div class="about-card">
+                    <div class="icon"><i class="fa-solid fa-eye"></i></div>
+                    <h3>رؤيتنا</h3>
+                    <p>أن نكون الشركة الرائدة في قطاع الفنون والصناعات الإبداعية، ونصنع أثرًا مستدامًا يربط الإبداع بالهوية الوطنية.</p>
+                </div>
+                <div class="about-card">
+                    <div class="icon"><i class="fa-solid fa-bullseye"></i></div>
+                    <h3>رسالتنا</h3>
+                    <p>تقديم مبادرات فنية ومعارض ومسابقات وفعاليات احترافية، وتمكين المواهب الوطنية، وتعزيز الصورة الحضارية للمملكة.</p>
+                </div>
+                <div class="about-card">
+                    <div class="icon"><i class="fa-solid fa-star"></i></div>
+                    <h3>قيمنا</h3>
+                    <p>الإبداع والابتكار. الاحترافية والجودة. الهوية والانتماء. الشراكة والتكامل. الاستدامة. التتميز.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!--========== COMPETITION ==========-->
+    <section class="competition" id="competition">
+        <div class="container competition-grid">
+            <div class="competition-image">
+                <img src="images/about.jpg" alt="عن المسابقة">
+            </div>
+            <div class="competition-content">
+                <span>ABOUT THE COMPETITION</span>
+                <h2>عن المسابقة</h2>
+                <p>تنطلق المسابقة إيمانًا بأن الصورة ليست مجرد لقطة، بل وثيقة تحفظ التاريخ، وتروي حكاية المكان، وتنقل جماله للأجيال.</p>
+                <p>تهدف المسابقة إلى إبراز المنطقة الشرقية بوصفها وجهة ثقافية وسياحية واقتصادية، وتشجيع المصورين على توثيق الهوية البصرية للمملكة بعدسات احترافية.</p>
+                <div class="competition-info">
+                    <div>
+                        <h3>5000+</h3>
+                        <span>مشارك</span>
+                    </div>
+                    <div>
+                        <h3>21</h3>
+                        <span>مجال تصوير</span>
+                    </div>
+                    <div>
+                        <h3>2030</h3>
+                        <span>رؤية وطنية</span>
+                    </div>
+                </div>
+                <a href="#categories" class="btn">استكشف الأقسام</a>
+            </div>
+        </div>
+    </section>
+
+    <!--========== CATEGORIES ==========-->
+    <section class="categories" id="categories">
+        <div class="container">
+            <div class="section-title">
+                <span>COMPETITION CATEGORIES</span>
+                <h2>أقسام المسابقة</h2>
+                <p>تضم المسابقة ثلاثة مسارات رئيسية تمنح المشاركين فرصة لإبراز إبداعهم في مختلف مجالات التصوير.</p>
+            </div>
+            <div class="categories-grid">
+                <div class="category-card">
+                    <div class="category-icon"><i class="fa-solid fa-camera-retro"></i></div>
+                    <h3>التصوير الفوتوغرافي</h3>
+                    <p>يشمل جميع أنواع التصوير الفوتوغرافي الاحترافي مثل الطبيعة، الحياة البرية، البورتريه، العمارة، الشارع، الطعام، المنتجات، والعديد من المجالات الإبداعية.</p>
+                    <a href="photography.html">عرض التفاصيل <i class="fa-solid fa-arrow-left"></i></a>
+                </div>
+                <div class="category-card">
+                    <div class="category-icon"><i class="fa-solid fa-film"></i></div>
+                    <h3>التصوير السينمائي</h3>
+                    <p>مخصص للأفلام القصيرة والمقاطع السينمائية الإبداعية التي تروي قصة بصرية احترافية باستخدام أحدث تقنيات الإنتاج والإخراج.</p>
+                    <a href="cinematic.html">عرض التفاصيل <i class="fa-solid fa-arrow-left"></i></a>
+                </div>
+                <div class="category-card">
+                    <div class="category-icon"><i class="fa-solid fa-video"></i></div>
+                    <h3>التصوير الوثائقي</h3>
+                    <p>يركز على توثيق الإنسان والمكان والهوية والثقافة والقصص الواقعية التي تعكس تاريخ المملكة وإنجازاتها.</p>
+                    <a href="documentary.html">عرض التفاصيل <i class="fa-solid fa-arrow-left"></i></a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!--========== PHOTOGRAPHY SECTIONS ==========-->
+    
+<section class="photo-fields">
+<div class="container">
+<div class="section-title">
+<span>PHOTOGRAPHY FIELDS</span>
+<h2>مجالات التصوير الفوتوغرافي</h2>
+</div>
+<div class="fields-grid">
+
+<details class="field-box"><summary>تصوير الطبيعة</summary><ul><li>الجبال</li><li>الصحاري</li><li>الغابات</li><li>الزهور</li><li>البحار</li><li>الجبال</li><li>التصوير المائي</li></ul></details>
+<details class="field-box"><summary>تصوير الحياة البرية</summary><ul><li>الحيوانات</li><li>الطيور</li><li>الكائنات في بيئتها الطبيعية</li></ul></details>
+<details class="field-box"><summary>تصوير البورتريه</summary><ul><li>صور الأشخاص</li><li>إبراز الشخصية والمشاعر</li></ul></details>
+<details class="field-box"><summary>تصوير الشارع</summary><ul><li>اللحظات العفوية</li><li>الأماكن العامة</li></ul></details>
+<details class="field-box"><summary>التصوير الوثائقي</summary><ul><li>توثيق الأحداث</li><li>القصص الإنسانية</li></ul></details>
+<details class="field-box"><summary>التصوير الصحفي</summary><ul><li>الأخبار</li><li>الأحداث الجارية</li></ul></details>
+<details class="field-box"><summary>التصوير المعماري</summary><ul><li>المباني</li><li>التصاميم الداخلية والخارجية</li></ul></details>
+<details class="field-box"><summary>تصوير المصانع</summary><ul><li>المنشآت الصناعية</li><li>خطوط الإنتاج</li></ul></details>
+<details class="field-box"><summary>تصوير الثقافة والتراث</summary><ul><li>العادات</li><li>الحرف</li><li>الأزياء</li><li>المواقع التراثية</li></ul></details>
+<details class="field-box"><summary>تصوير السفر والسياحة</summary><ul><li>الوجهات</li><li>المعالم</li><li>التجارب السياحية</li></ul></details>
+<details class="field-box"><summary>تصوير الرياضة</summary><ul><li>الفعاليات الرياضية</li><li>الأنشطة الرياضية</li></ul></details>
+<details class="field-box"><summary>تصوير المنتجات</summary><ul><li>الإعلانات</li>تصوير الطعام<li>التجارة الإلكترونية</li></ul></details>
+<details class="field-box"><summary>البانوراما</summary><ul><li></li><li></li></ul></details>
+<details class="field-box"><summary>التصوير الليلي والفلكي</summary><ul><li>النجوم</li><li>القمر</li><li>درب التبانة</li></ul></details>
+<details class="field-box"><summary>التصوير الجوي</summary><ul><li>الطائرات بدون طيار</li></ul></details>
+<details class="field-box"><summary>التصوير المفاهيمي والإبداعي</summary><ul><li>إيصال فكرة</li><li>رسالة فنية</li></ul></details>
+<details class="field-box"><summary>التصوير بالأبيض والأسود</summary><ul><li>صور فنية أحادية اللون</li></ul></details>
+<details class="field-box"><summary>تصوير الماكرو</summary><ul><li>الحشرات</li><li>الزهور</li><li>التفاصيل الدقيقة</li></ul></details>
+<details class="field-box"><summary>التصوير البيئي والاستدامة</summary><ul><li>الطبيعة</li><li>المحافظة على البيئة</li></ul></details>
+<details class="field-box"><summary>التصوير المعماري الحضري</summary><ul><li>المدن</li><li>الحياة الحضرية</li></ul></details>
+<details class="field-box"><summary>التصوير عبر الهاتف المحمول</summary><ul><li>Mobile Photography</li></ul></details>
+
+</div></div></section>
+
+
+    <!--========== STATISTICS ==========-->
+    <section class="statistics">
+        <div class="container">
+            <div class="statistics-grid">
+                <div class="stat-card">
+                    <i class="fa-solid fa-camera"></i>
+                    <h2>5000+</h2>
+                    <p>مشارك</p>
+                </div>
+                <div class="stat-card">
+                    <i class="fa-solid fa-image"></i>
+                    <h2>21000+</h2>
+                    <p>صورة مشاركة</p>
+                </div>
+                <div class="stat-card">
+                    <i class="fa-solid fa-trophy"></i>
+                    <h2>100+</h2>
+                    <p>جائزة</p>
+                </div>
+                <div class="stat-card">
+                    <i class="fa-solid fa-globe"></i>
+                    <h2>25+</h2>
+                    <p>دولة مشاركة</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!--========== GALLERY ==========-->
+    <section class="gallery" id="gallery">
+        <div class="container">
+            <div class="section-title">
+                <span>PHOTO GALLERY</span>
+                <h2>معرض الصور</h2>
+                <p>مجموعة مختارة من الأعمال المشاركة والفائزة في المسابقة.</p>
+            </div>
+            <div class="gallery-grid">
+                <div class="gallery-card">
+                    <img src="images/gallery1.jpg" alt="">
+                    <h3>الحياة البرية</h3>
+                </div>
+                <div class="gallery-card">
+                    <img src="images/gallery2.jpg" alt="">
+                    <h3>البورتريه</h3>
+                </div>
+                <div class="gallery-card">
+                    <img src="images/gallery3.jpg" alt="">
+                    <h3>التصوير الوثائقي</h3>
+                </div>
+                <div class="gallery-card">
+                    <img src="images/gallery4.jpg" alt="">
+                    <h3>التصوير الصحفي</h3>
+                </div>
+                <div class="gallery-card">
+                    <img src="images/gallery5.jpg" alt="">
+                    <h3>التصوير المعماري</h3>
+                </div>
+                <div class="gallery-card">
+                    <img src="images/gallery6.jpg" alt="">
+                    <h3>تصوير الطبيعة</h3>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!--========== PARTNERS ==========-->
+    <section class="partners">
+        <div class="container">
+            <div class="section-title">
+                <span>OUR PARTNERS</span>
+                <h2>الرعاة والشركاء</h2>
+                <p>نفخر بالشراكة مع الجهات الحكومية والخاصة وغير الربحية لدعم الإبداع والثقافة.</p>
+            </div>
+            <div class="partners-grid">
+                <div class="partner-card"><img src="images/logo1.png" alt="شريك"></div>
+                <div class="partner-card"><img src="images/logo2.png" alt="شريك"></div>
+                <div class="partner-card"><img src="images/logo3.png" alt="شريك"></div>
+                <div class="partner-card"><img src="images/logo4.png" alt="شريك"></div>
+                <div class="partner-card"><img src="images/logo5.png" alt="شريك"></div>
+            </div>
+        </div>
+    </section>
+
+    <!--========== ANNUAL BOOK ==========-->
+    <section class="annual-book">
+        <div class="container annual-grid">
+            <div class="annual-image">
+                <img src="images/book.png" alt="الكتاب السنوي">
+            </div>
+            <div class="annual-content">
+                <span>ANNUAL BOOK</span>
+                <h2>الكتاب السنوي للمنطقة الشرقية</h2>
+                <p>تُتوَّج المسابقة بإصدار كتاب سنوي فاخر يضم أفضل الصور الفائزة والمشاركة، مصحوبة بقصص مختصرة عن المواقع والمعالم التي توثقها.</p>
+                <p>يُهدى الكتاب لكبار الزوار والوفود الرسمية والجهات الحكومية والجامعات والمكتبات والمراكز الثقافية، ليكون مرجعًا بصريًا يعكس هوية المنطقة الشرقية.</p>
+                <a href="#" class="btn">اكتشف المزيد</a>
+            </div>
+        </div>
+    </section>
+
+    <!--========== CONTACT ==========-->
+    <section class="contact" id="contact">
+        <div class="container">
+            <div class="section-title">
+                <span>CONTACT US</span>
+                <h2>تواصل معنا</h2>
+                <p>يسعدنا استقبال استفساراتكم واقتراحاتكم المتعلقة بالمسابقة.</p>
+            </div>
+            <div class="contact-grid">
+                <div class="contact-info">
+                    <div class="info-box">
+                        <i class="fa-solid fa-location-dot"></i>
+                        <div>
+                            <h4>العنوان</h4>
+                            <p>المنطقة الشرقية - المملكة العربية السعودية</p>
+                        </div>
+                    </div>
+                    <div class="info-box">
+                        <i class="fa-solid fa-envelope"></i>
+                        <div>
+                            <h4>البريد الإلكتروني</h4>
+                            <p>info@mainline.sa</p>
+                        </div>
+                    </div>
+                    <div class="info-box">
+                        <i class="fa-solid fa-phone"></i>
+                        <div>
+                            <h4>الهاتف</h4>
+                            <p>+966 XX XXX XXXX</p>
+                        </div>
+                    </div>
+                </div>
+                <form class="contact-form">
+                    <input type="text" placeholder="الاسم الكامل" required>
+                    <input type="email" placeholder="البريد الإلكتروني" required>
+                    <input type="text" placeholder="عنوان الرسالة">
+                    <textarea placeholder="اكتب رسالتك..." rows="7"></textarea>
+                    <button type="submit" class="btn">إرسال الرسالة</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!--========== FOOTER ==========-->
+    <footer>
+        <div class="container footer-grid">
+            <div>
+                <h3>الخط الرئيسي</h3>
+                <p>شركة سعودية متخصصة في الفنون والصناعات الإبداعية، تسعى إلى دعم المواهب الوطنية وتعزيز الثقافة البصرية بما يواكب رؤية المملكة 2030.</p>
+            </div>
+            <div>
+                <h3>روابط سريعة</h3>
+                <ul>
+                    <li><a href="#home">الرئيسية</a></li>
+                    <li><a href="#about">من نحن</a></li>
+                    <li><a href="#competition">المسابقة</a></li>
+                    <li><a href="#gallery">المعرض</a></li>
+                    <li><a href="#contact">تواصل معنا</a></li>
+                </ul>
+            </div>
+            <div>
+                <h3>تابعنا</h3>
+                <div class="social-links">
+                    <a href="#"><i class="fab fa-x-twitter"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-youtube"></i></a>
+                    <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                </div>
+            </div>
+        </div>
+        <div class="copyright">
+            <p>© 2026 شركة الخط الرئيسي. جميع الحقوق محفوظة.</p>
+        </div>
+    </footer>
+
+    <!-- JavaScript Embedded -->
+    <script>
+        /*==================================================
+        MAIN LINE PHOTOGRAPHY WEBSITE
+        ==================================================*/
+        const header = document.querySelector("header");
+        window.addEventListener("scroll", () => {
+            if (window.scrollY > 80) {
+                header.classList.add("active");
+            } else {
+                header.classList.remove("active");
+            }
+        });
+
+        /*==================================================
+        MOBILE MENU
+        ==================================================*/
+        const menu = document.querySelector(".menu");
+        const nav = document.querySelector("nav");
+        menu.addEventListener("click", () => {
+            nav.classList.toggle("show");
+            menu.classList.toggle("active");
+        });
+
+        /*==================================================
+        SMOOTH SCROLL
+        ==================================================*/
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener("click", function(e){
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute("href"));
+                if(target){
+                    target.scrollIntoView({
+                        behavior:"smooth"
+                    });
+                }
+            });
+        });
+
+        /*==================================================
+        BACK TO TOP
+        ==================================================*/
+        const topBtn = document.querySelector(".top");
+        window.addEventListener("scroll",()=>{
+            if(!topBtn) return;
+            if(window.scrollY>500){
+                topBtn.classList.add("active");
+            }else{
+                topBtn.classList.remove("active");
+            }
+        });
+
+        if(topBtn){
+            topBtn.onclick=()=>{
+                window.scrollTo({
+                    top:0,
+                    behavior:"smooth"
+                });
+            }
+        }
+
+        /*==================================================
+        COUNTER
+        ==================================================*/
+        const counters=document.querySelectorAll(".stat-card h2");
+        let counterStarted=false;
+        window.addEventListener("scroll",()=>{
+            const section=document.querySelector(".statistics");
+            if(!section) return;
+            if(window.scrollY>section.offsetTop-400){
+                if(!counterStarted){
+                    counterStarted=true;
+                    counters.forEach(counter=>{
+                        const target=parseInt(counter.innerText);
+                        let value=0;
+                        const speed=target/120;
+                        const interval=setInterval(()=>{
+                            value+=Math.ceil(speed);
+                            if(value>=target){
+                                counter.innerText=target+"+";
+                                clearInterval(interval);
+                            }else{
+                                counter.innerText=value+"+";
+                            }
+                        },20);
+                    });
+                }
+            }
+        });
+
+        /*==================================================
+        FADE ANIMATION
+        ==================================================*/
+        const observer=new IntersectionObserver((entries)=>{
+            entries.forEach(entry=>{
+                if(entry.isIntersecting){
+                    entry.target.classList.add("show");
+                }
+            });
+        },{
+            threshold:.2
+        });
+
+        document.querySelectorAll("section").forEach(sec=>{
+            observer.observe(sec);
+        });
+
+        /*==================================================
+        HERO AUTO SLIDER
+        ==================================================*/
+        const hero=document.querySelector(".hero");
+        /*==================================================
+        GALLERY LIGHTBOX
+        ==================================================*/
+        const galleryImages=document.querySelectorAll(".gallery-card img");
+        const lightbox=document.createElement("div");
+        lightbox.className="lightbox";
+        document.body.appendChild(lightbox);
+
+        galleryImages.forEach(img=>{
+            img.addEventListener("click",()=>{
+                lightbox.classList.add("active");
+                lightbox.innerHTML=`<img src="${img.src}" style="max-width:90%; max-height:80vh; margin:auto; display:block; position:absolute; top:50%; left:50%; transform:translate(-50%, -50%);">`;
+                // ستايل سريع للـ lightbox ليظهر كـ popup فوق العناصر
+                lightbox.style.position = "fixed";
+                lightbox.style.top = "0";
+                lightbox.style.left = "0";
+                lightbox.style.width = "100%";
+                lightbox.style.height = "100%";
+                lightbox.style.background = "rgba(0,0,0,0.8)";
+                lightbox.style.zIndex = "10000";
+            });
+        });
+
+        lightbox.addEventListener("click",()=>{
+            lightbox.classList.remove("active");
+            lightbox.style.zIndex = "-1";
+        });
+
+        /*==================================================
+        CONTACT FORM
+        ==================================================*/
+        const form=document.querySelector(".contact-form");
+        if(form){
+            form.addEventListener("submit",(e)=>{
+                e.preventDefault();
+                const inputs=form.querySelectorAll("input,textarea");
+                let valid=true;
+                inputs.forEach(input=>{
+                    if(input.value.trim()==""){
+                        input.style.border="1px solid red";
+                        valid=false;
+                    }else{
+                        input.style.border="1px solid #d4af37";
+                    }
+                });
+                if(valid){
+                    alert("تم إرسال رسالتك بنجاح");
+                    form.reset();
+                }
+            });
+        }
+
+        /*==================================================
+        FLOATING CARDS
+        ==================================================*/
+        document.querySelectorAll(".category-card").forEach(card=>{
+            card.addEventListener("mouseenter",()=>{
+                card.style.transform="translateY(-15px)";
+            });
+            card.addEventListener("mouseleave",()=>{
+                card.style.transform="translateY(0px)";
+            });
+        });
+
+        /*==================================================
+        IMAGE HOVER
+        ==================================================*/
+        document.querySelectorAll(".gallery-card").forEach(card=>{
+            card.addEventListener("mousemove",(e)=>{
+                const x=e.offsetX;
+                const y=e.offsetY;
+                card.style.background=
+                `radial-gradient(circle at ${x}px ${y}px,rgba(255,255,255,.18),transparent 70%)`;
+            });
+            card.addEventListener("mouseleave",()=>{
+                card.style.background="transparent";
+            });
+        });
+
+        /*==================================================
+        LOADER
+        ==================================================*/
+        window.addEventListener("load",()=>{
+            const loader=document.querySelector(".loader");
+            if(loader){
+                loader.style.opacity="0";
+                setTimeout(()=>{
+                    loader.style.display="none";
+                },700);
+            }
+        });
+
+        /*==================================================
+        TYPE WRITER
+        ==================================================*/
+        const title=document.querySelector(".hero h1");
+        if(title){
+            const text=title.textContent;
+            title.textContent="";
+            let index=0;
+            function typeWriter(){
+                if(index<text.length){
+                    title.textContent+=text.charAt(index);
+                    index++;
+                    setTimeout(typeWriter,70);
+                }
+            }
+            typeWriter();
+        }
+
+        /*==================================================
+        PARALLAX
+        ==================================================*/
+        window.addEventListener("scroll",()=>{
+            const hero=document.querySelector(".hero");
+            if(hero){
+                hero.style.backgroundPositionY=(window.pageYOffset*0.4)+"px";
+            }
+        });
+
+        /*==================================================
+        PROGRESS BAR
+        ==================================================*/
+        const progress=document.createElement("div");
+        progress.className="progress-bar";
+        document.body.appendChild(progress);
+        // ستايل سريع لشريط التقدم ليعمل بشكل مرئي
+        progress.style.position = "fixed";
+        progress.style.top = "0";
+        progress.style.right = "0";
+        progress.style.height = "4px";
+        progress.style.background = "var(--gold)";
+        progress.style.zIndex = "1000";
+
+        window.addEventListener("scroll",()=>{
+            const total=document.documentElement.scrollHeight-window.innerHeight;
+            const value=(window.pageYOffset/total)*100;
+            progress.style.width=value+"%";
+        });
+
+        /*==================================================
+        PARTNER AUTO SLIDER
+        ==================================================*/
+        const partners=document.querySelector(".partners-grid");
+        if(partners){
+            let position=0;
+            setInterval(()=>{
+                position+=1;
+                partners.scrollLeft=position;
+                if(position>=partners.scrollWidth){
+                    position=0;
+                }
+            },20);
+        }
+
+        /*==================================================
+        RIPPLE BUTTON
+        ==================================================*/
+        document.querySelectorAll(".btn").forEach(button=>{
+            button.addEventListener("click",(e)=>{
+                const circle=document.createElement("span");
+                const rect=button.getBoundingClientRect();
+                circle.className="ripple";
+                circle.style.left=e.clientX-rect.left+"px";
+                circle.style.top=e.clientY-rect.top+"px";
+                button.appendChild(circle);
+                setTimeout(()=>{
+                    circle.remove();
+                },700);
+            });
+        });
+
+        /*==================================================
+        FLOATING HERO
+        ==================================================*/
+        const heroContent=document.querySelector(".hero-content");
+        if(heroContent){
+            setInterval(()=>{
+                heroContent.animate([
+                    { transform:"translateY(0px)" },
+                    { transform:"translateY(-8px)" },
+                    { transform:"translateY(0px)" }
+                ],{
+                    duration:3000,
+                    iterations:1
+                });
+            },3000);
+        }
+
+        /*==================================================
+        SHOW ACTIVE MENU
+        ==================================================*/
+        const sections=document.querySelectorAll("section");
+        const navLinks=document.querySelectorAll("nav a");
+        window.addEventListener("scroll",()=>{
+            let current="";
+            sections.forEach(sec=>{
+                const top=sec.offsetTop-120;
+                if(pageYOffset>=top){
+                    current=sec.getAttribute("id");
+                }
+            });
+            navLinks.forEach(link=>{
+                link.classList.remove("active");
+                if(link.getAttribute("href")==="#"+current){
+                    link.classList.add("active");
+                }
+            });
+        });
+
+        /*==================================================
+        IMAGE FADE
+        ==================================================*/
+        document.querySelectorAll(".gallery-card img").forEach(img=>{
+            img.onload=()=>{
+                img.style.opacity="1";
+            };
+        });
+
+        console.log("Main Line Photography Website Loaded");
+    </script>
+</body>
+</html>
